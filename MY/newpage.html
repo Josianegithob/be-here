@@ -1,0 +1,74 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOVIES HAFI | New</title>
+  <style>
+    :root { --bg:#0a0f1e; --text:#f1f5ff; --muted:#b8c2e8; --accent:#ffb703; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:"Segoe UI",Tahoma,Geneva,Verdana,sans-serif; color:var(--text); background:radial-gradient(circle at top right,#1f2d57 0%,#0a0f1e 42%,#050810 100%); }
+    .container { width:min(1100px,92%); margin:0 auto; }
+    header { padding:28px 0 18px; border-bottom:1px solid rgba(255,255,255,.1); }
+    .top { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+    h1 { color:var(--accent); }
+    nav { display:flex; gap:10px; flex-wrap:wrap; }
+    .nav-link { color:var(--text); text-decoration:none; border:1px solid rgba(255,255,255,.18); padding:8px 12px; border-radius:8px; }
+    .nav-link.active, .nav-link:hover { background:var(--accent); color:#111; border-color:transparent; }
+    .search-wrap { width:100%; margin-top:12px; }
+    .search-input { width:min(420px,100%); border:1px solid rgba(255,255,255,.18); background:#121a30; color:var(--text); border-radius:8px; padding:10px 12px; }
+    .search-input:focus { outline:2px solid var(--accent); border-color:transparent; }
+    main { padding:22px 0 30px; }
+    h2 { margin-bottom:8px; }
+    p { color:var(--muted); margin-bottom:16px; }
+    ul { display:grid; gap:10px; }
+    li { list-style:none; border:1px solid rgba(255,255,255,.1); border-radius:10px; padding:12px; background:rgba(255,255,255,.03); }
+    .empty-msg { color:var(--muted); margin-top:12px; }`r`n    .title-line { display:block; margin-bottom:8px; }`r`n    .actions { display:flex; gap:8px; }`r`n    .btn { flex:1; text-align:center; text-decoration:none; font-weight:700; padding:8px; border-radius:8px; }`r`n    .watch { background:var(--accent); color:#111; }`r`n    .download { background:#fb8500; color:#fff; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="top">
+        <h1>MOVIES HAFI</h1>
+        <nav>
+          <a class="nav-link" href="homepage.html">Home</a>
+          <a class="nav-link" href="popularpage.html">Popular</a>
+          <a class="nav-link active" href="newpage.html">New</a>
+          <a class="nav-link" href="nn.html">Admin</a>
+        </nav>
+        <div class="search-wrap">
+          <input id="searchInput" class="search-input" type="text" placeholder="Search new titles..." />
+        </div>
+      </div>
+    </header>
+    <main>
+      <h2>New Page</h2>
+      <p>Latest additions.</p>
+      <ul>
+        <li><span class="title-line">Dune: Part Two | Movie | 2024</span><div class="actions"><a class="btn watch" href="watch.html?title=Dune%3A%20Part%20Two&type=Movie">Watch</a><a class="btn download" href="download.html?title=Dune%3A%20Part%20Two&type=Movie">Download</a></div></li>
+        <li><span class="title-line">The Bear Season 3 | Series | 2024</span><div class="actions"><a class="btn watch" href="watch.html?title=The%20Bear%20Season%203&type=Series">Watch</a><a class="btn download" href="download.html?title=The%20Bear%20Season%203&type=Series">Download</a></div></li>
+        <li><span class="title-line">Silo Season 2 | Series | 2024</span><div class="actions"><a class="btn watch" href="watch.html?title=Silo%20Season%202&type=Series">Watch</a><a class="btn download" href="download.html?title=Silo%20Season%202&type=Series">Download</a></div></li>
+      </ul>
+      <p id="emptyMessage" class="empty-msg" hidden>No matches found.</p>
+    </main>
+  </div>
+  <script>
+    const searchInput = document.getElementById("searchInput");
+    const items = Array.from(document.querySelectorAll("main ul li"));
+    const emptyMessage = document.getElementById("emptyMessage");
+
+    searchInput.addEventListener("input", () => {
+      const q = searchInput.value.toLowerCase().trim();
+      let visibleCount = 0;
+      items.forEach((item) => {
+        const show = item.textContent.toLowerCase().includes(q);
+        item.style.display = show ? "" : "none";
+        if (show) visibleCount += 1;
+      });
+      emptyMessage.hidden = visibleCount !== 0;
+    });
+  </script>
+</body>
+</html>
+

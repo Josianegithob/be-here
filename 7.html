@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Names in Reverse Order</title>
+  
+</head>
+<body>
+    <h1>Student Names - Reverse Order</h1>
+    
+    <div>
+        <input type="text" id="name1" placeholder="Enter student 1 name">
+        <input type="text" id="name2" placeholder="Enter student 2 name">
+        <input type="text" id="name3" placeholder="Enter student 3 name">
+        <input type="text" id="name4" placeholder="Enter student 4 name">
+        <input type="text" id="name5" placeholder="Enter student 5 name">
+        <br><br>
+        <button onclick="displayReverse()">Display in Reverse Order</button>
+    </div>
+
+    <div id="output"></div>
+
+    <script>
+        // Pre-filled array with 5 student names
+        var studentNames = ["Alice", "Bob", "Charlie", "Diana", "Edward"];
+
+        // Display original order on page load
+        document.write("<div class='result'>");
+        document.write("<p><strong>Original Order:</strong> " + studentNames.join(", ") + "</p>");
+
+        function displayReverse() {
+            // Get input values
+            var names = [
+                document.getElementById("name1").value,
+                document.getElementById("name2").value,
+                document.getElementById("name3").value,
+                document.getElementById("name4").value,
+                document.getElementById("name5").value
+            ];
+
+            // Check if any input is empty, use defaults
+            var allEmpty = names.every(function(name) { return name === ""; });
+            
+            if (allEmpty) {
+                names = studentNames;
+            }
+
+            // Reverse the array
+            var reversedNames = names.reverse();
+
+            // Display the reversed names
+            var output = document.getElementById("output");
+            output.innerHTML = "<p><strong>Names in Reverse Order:</strong></p>";
+            output.innerHTML += "<ul class='reverse'>";
+            for (var i = 0; i < reversedNames.length; i++) {
+                output.innerHTML += "<li>" + reversedNames[i] + "</li>";
+            }
+            output.innerHTML += "</ul>";
+        }
+
+        // Also show reverse using built-in method
+        document.write("<p><strong>Reverse Method (Original Array):</strong> " + studentNames.slice().reverse().join(", ") + "</p>");
+        document.write("</div>");
+    </script>
+</body>
+</html>
+

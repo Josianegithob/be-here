@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Display Even Numbers</title>
+    
+</head>
+<body>
+    <h1>Even Numbers from Array</h1>
+    <div id="output"></div>
+
+    <script>
+        // Store 8 numbers in a one-dimensional array
+        var numbers = [12, 7, 18, 25, 30, 11, 44, 9];
+
+        var output = document.getElementById("output");
+
+        // Display all numbers
+        output.innerHTML = "<div class='result'>";
+        output.innerHTML += "<p><strong>All 8 Numbers:</strong> " + numbers.join(", ") + "</p>";
+
+        // Filter and display only even numbers
+        var evenNumbers = [];
+        for (var i = 0; i < numbers.length; i++) {
+            if (numbers[i] % 2 === 0) {
+                evenNumbers.push(numbers[i]);
+            }
+        }
+
+        output.innerHTML += "<p><strong>Even Numbers:</strong> <span class='even-numbers'>" + evenNumbers.join(", ") + "</span></p>";
+        output.innerHTML += "<p><strong>Count of Even Numbers:</strong> " + evenNumbers.length + "</p>";
+        output.innerHTML += "</div>";
+
+        // Also display using forEach
+        document.write("<h2>Using forEach loop:</h2>");
+        document.write("<p>Even numbers: ");
+        numbers.forEach(function(num) {
+            if (num % 2 === 0) {
+                document.write(num + " ");
+            }
+        });
+        document.write("</p>");
+    </script>
+</body>
+</html>
+

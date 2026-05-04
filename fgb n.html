@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D CODE EDITOR</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1e1e1e;
+            color: #fff;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Toolbar */
+        .toolbar {
+            background: #252526;
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid #3c3c3c;
+            flex-wrap: wrap;
+        }
+
+        .toolbar h1 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #ccc;
+            margin-right: auto;
+        }
+
+        .toolbar select,
+        .toolbar button {
+            padding: 6px 12px;
+            background: #3c3c3c;
+            border: 1px solid #555;
+            color: #fff;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .toolbar select:hover,
+        .toolbar button:hover {
+            background: #4a4a4a;
+        }
+
+        .toolbar button.primary {
+            background: #0e639c;
+            border-color: #0e639c;
+        }
+
+        .toolbar button.primary:hover {
+            background: #1177bb;
+        }
+
+        /* Editor Container */
+        .editor-container {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+        }
+
+        #editor {
+            flex: 1;
+            min-height: 400px;
+        }
+
+        /* Status Bar */
+        .statusbar {
+            background: #007acc;
+            padding: 5px 15px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+        }
+
+        .statusbar .left,
+        .statusbar .right {
+            display: flex;
+            gap: 15px;
+        }
+
+        /* Output Panel - Bottom */
+        .output-panel {
+            background: #1e1e1e;
+            border-top: 1px solid #3c3c3c;
+            padding: 10px;
+            max-height: 200px;
+            overflow: auto;
+            display: none;
+        }
+
+        .output-panel.visible {
+            display: block;
+        }
+
+        .output-panel h3 {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 8px;
+        }
+
+        .output-content {
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 13px;
+            white-space: pre-wrap;
+            color: #4ec9b0;
+        }
+
+        .output-content.error {
+            color: #f48771;
+        }
+
+        /* Language icons */
+        .lang-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="toolbar">
+<h1>📝 D CODE EDITOR</h1>
+        
+        <select id="languageSelect">
+            <option value="javascript">JavaScript</option>
+            <option value="typescript">TypeScript</option>
+            <option value="python">Python</option>
+            <option value="html">HTML</option>
+            <option value="css">CSS</option>
+            <option value="json">JSON</option>
+            <option value="java">Java</option>
+            <option value="cpp">C++</option>
+            <option value="csharp">C#</option>
+            <option value="php">PHP</option>
+            <option value="sql">SQL</option>
+            <option value="xml">XML</option>
+            <option value="yaml">YAML</option>
+            <option value="markdown">Markdown</option>
+            <option value="plaintext">Plain Text</option>
+        </select>
+
+        <select id="themeSelect">
+            <option value="vs-dark">Dark Theme</option>
+            <option value="vs">Light Theme</option>
+            <option value="hc-black">High Contrast</option>
+        </select>
+
+        <select id="fontSizeSelect">
+            <option value="12">Font: 12px</option>
+            <option value="14" selected>Font: 14px</option>
+            <option value="16">Font: 16px</option>
+            <option value="18">Font: 18px</option>
+            <option value="20">Font: 20px</option>
+        </select>
+
+        <button onclick="formatCode()">Format Code</button>
+        <button onclick="runCode()" class="primary">▶ Run Code</button>
+        <button onclick="copyCode()">📋 Copy</button>
+        <button onclick="downloadCode()">💾 Save</button>
+<button onclick="clearEditor()">🗑 Clear</button>
+        <a href="https://codex.so" target="_blank" style="padding: 6px 12px; background: #3c3c3c; border: 1px solid #555; color: #fff; border-radius: 4px; text-decoration: none; font-size: 13px;">Codex</a>
+        <a href="https://blackbox.ai" target="_blank" style="padding: 6px 12px; background: #3c3c3c; border: 1px solid #555; color: #fff; border-radius: 4px; text-decoration: none; font-size: 13px;">Blackbox</a>
+    </div>
+
+    <div class="editor-container">
+        <div id="editor"></div>
+    </div>
+
+    <div class="output-panel" id="outputPanel">
+        <h3>Output:</h3>
+        <div class="output-content" id="outputContent"></div>
+    </div>
+
+    <div class="statusbar">
+        <div class="left">
+            <span id="cursorPosition">Ln 1, Col 1</span>
+            <span id="selection">UTF-8</span>
+        </div>
+        <div class="right">
+            <span id="languageDisplay">JavaScript</span>
+            <span id="lineEnding">LF</span>
+            <span id="encoding">UTF-8</span>
+        </div>
+    </div>
+
+    <!-- Monaco Editor from CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/loader.min.js"></script>
+    
+    <script>
+        let editor;
+        
+        // Default code templates
+        const defaultCode = {
+            javascript: `// JavaScript Code Editor
+function greet(name) {
+    return "Hello, " + name + "!";
+}
+
+console.log(greet("World"));
+
+// Try some array operations
+const numbers = [1, 2, 3, 4, 5];
+const doubled = numbers.map(n => n * 2);
+console.log("Doubled:", doubled);
+`,
+            typescript: `// TypeScript Code Editor
+interface Person {
+    name: string;
+    age: number;
+}
+
+function greet(person: Person): string {
+    return \`Hello, \${person.name}! You are \${person.age} years old.\`;
+}
+
+const user: Person = { name: "John", age: 25 };
+console.log(greet(user));
+`,
+            python: `# Python Code Editor
+def greet(name):
+    return f"Hello, {name}!"
+
+print(greet("World"))
+
+# List comprehension example
+numbers = [1, 2, 3, 4, 5]
+doubled = [n * 2 for n in numbers]
+print("Doubled:", doubled)
+`,
+            html: `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Page</title>
+</head>
+<body>
+    <h1>Hello, World!</h1>
+    <p>This is my webpage.</p>
+</body>
+</html>
+`,
+            css: `/* CSS Code Editor */
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.container {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+`,
+            json: `{
+    "name": "Code Editor",
+    "version": "1.0.0",
+    "features": [
+        "Syntax Highlighting",
+        "Auto Completion",
+        "Multiple Languages",
+        "Theme Support"
+    ],
+    "settings": {
+        "fontSize": 14,
+        "tabSize": 4,
+        "wordWrap": true
+    }
+}
+`,
+            java: `// Java Code Editor
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Hello, World!");
+        
+        int[] numbers = {1, 2, 3, 4, 5};
+        for (int num : numbers) {
+            System.out.print(num + " ");
+        }
+    }
+}
+`,
+            cpp: `// C++ Code Editor
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+int main() {
+    std::cout << "Hello, World!" << std::endl;
+    
+    std::vector<int> numbers = {1, 2, 3, 4, 5};
+    for (int num : numbers) {
+        std::cout << num << " ";
+    }
+    std::cout << std::endl;
+    
+    return 0;
+}
+`,
+            csharp: `// C# Code Editor
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine("Hello, World!");
+        
+        var numbers = new List<int> { 1, 2, 3, 4, 5 };
+        numbers.ForEach(n => Console.Write(n + " "));
+        Console.WriteLine();
+    }
+}
+`,
+            php: `<?php
+// PHP Code Editor
+
+function greet($name) {
+    return "Hello, $name!";
+}
+
+echo greet("World") . "\\n";
+
+// Array operations
+$numbers = [1, 2, 3, 4, 5];
+$doubled = array_map(fn($n) => $n * 2, $numbers);
+print_r($doubled);
+`,
+            sql: `-- SQL Code Editor
+SELECT 
+    students.id,
+    students.name,
+    students.email,
+    courses.title AS course_name
+FROM students
+INNER JOIN courses ON students.course_id = courses.id
+WHERE students.status = 'active'
+ORDER BY students.name ASC;
+`,
+            xml: `<?xml version="1.0" encoding="UTF-8"?>
+<students>
+    <student id="1">
+        <name>John Doe</name>
+        <email>john@example.com</email>
+        <course>Computer Science</course>
+    </student>
+    <student id="2">
+        <name>Jane Smith</name>
+        <email>jane@example.com</email>
+        <course>Mathematics</course>
+    </student>
+</students>
+`,
+            yaml: `# YAML Code Editor
+students:
+  - id: 1
+    name: John Doe
+    email: john@example.com
+    course: Computer Science
+    active: true
+    
+  - id: 2
+    name: Jane Smith
+    email: jane@example.com
+    course: Mathematics
+    active: true
+`,
+            markdown: `# Welcome to Code Editor
+
+This is a **Markdown** editor with live preview support.
+
+## Features:
+- Syntax highlighting
+- Line numbers
+- Auto-completion
+
+### Code Example:
+\`\`\`javascript
+console.log("Hello, World!");
+\`\`\`
+
+> Nice and simple!
+`,
+            plaintext: `Welcome to Code Editor!
+
+Start typing your code here...
+
+- Line numbers enabled
+- Multiple language support
+- Dark/Light themes
+- Copy and Save functionality
+`
+        };
+
+        // Initialize Monaco Editor
+        require.config({ paths: { vs: 'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs' } });
+
+        require(['vs/editor/editor.main'], function () {
+            // Create editor instance
+            editor = monaco.editor.create(document.getElementById('editor'), {
+                value: defaultCode.javascript,
+                language: 'javascript',
+                theme: 'vs-dark',
+                fontSize: 14,
+                lineNumbers: 'on',
+                minimap: { enabled: true },
+                automaticLayout: true,
+                scrollBeyondLastLine: false,
+                wordWrap: 'on',
+                tabSize: 4,
+                insertSpaces: true,
+                renderWhitespace: 'selection',
+                cursorBlinking: 'smooth',
+                cursorSmoothCaretAnimation: 'on',
+                smoothScrolling: true,
+                padding: { top: 10, bottom: 10 },
+                folding: true,
+                glyphMargin: true,
+                bracketPairColorization: { enabled: true }
+            });
+
+            // Update cursor position
+            editor.onDidChangeCursorPosition(function (e) {
+                document.getElementById('cursorPosition').textContent = 
+                    'Ln ' + e.position.lineNumber + ', Col ' + e.position.column;
+            });
+
+            // Handle window resize
+            window.addEventListener('resize', function () {
+                editor.layout();
+            });
+        });
+
+        // Language change
+        document.getElementById('languageSelect').addEventListener('change', function (e) {
+            const lang = e.target.value;
+            monaco.editor.setModelLanguage(editor.getModel(), lang);
+            editor.setValue(defaultCode[lang] || '');
+            document.getElementById('languageDisplay').textContent = e.target.options[e.target.selectedIndex].text;
+            document.getElementById('outputPanel').classList.remove('visible');
+        });
+
+        // Theme change
+        document.getElementById('themeSelect').addEventListener('change', function (e) {
+            monaco.editor.setTheme(e.target.value);
+        });
+
+        // Font size change
+        document.getElementById('fontSizeSelect').addEventListener('change', function (e) {
+            editor.updateOptions({ fontSize: parseInt(e.target.value) });
+        });
+
+        // Format code
+        function formatCode() {
+            editor.getAction('editor.action.formatDocument').run();
+        }
+
+        // Run code (JavaScript only)
+        function runCode() {
+            const lang = document.getElementById('languageSelect').value;
+            const outputPanel = document.getElementById('outputPanel');
+            const outputContent = document.getElementById('outputContent');
+            
+            outputPanel.classList.add('visible');
+            
+            if (lang === 'javascript') {
+                const code = editor.getValue();
+                const logs = [];
+                const originalConsoleLog = console.log;
+                
+                // Capture console.log output
+                console.log = function (...args) {
+                    logs.push(args.map(arg => 
+                        typeof arg === 'object' ? JSON.stringify(arg, null, 2) : String(arg)
+                    ).join(' '));
+                };
+                
+                try {
+                    // Execute the code
+                    const result = eval(code);
+                    if (result !== undefined) {
+                        logs.push('Return: ' + (typeof result === 'object' ? JSON.stringify(result, null, 2) : result));
+                    }
+                    outputContent.textContent = logs.join('\n');
+                    outputContent.classList.remove('error');
+                } catch (error) {
+                    outputContent.textContent = 'Error: ' + error.message;
+                    outputContent.classList.add('error');
+                } finally {
+                    console.log = originalConsoleLog;
+                }
+            } else if (lang === 'python' || lang === 'java' || lang === 'cpp' || lang === 'csharp' || lang === 'php') {
+                outputContent.textContent = `Note: ${lang.toUpperCase()} code cannot be executed in the browser.\n\nTo run ${lang} code, please use a dedicated compiler or IDE.`;
+                outputContent.classList.remove('error');
+            } else {
+                outputContent.textContent = 'Output not available for this language.\nThis feature works best with JavaScript.';
+                outputContent.classList.remove('error');
+            }
+        }
+
+        // Copy code to clipboard
+        function copyCode() {
+            const code = editor.getValue();
+            navigator.clipboard.writeText(code).then(function () {
+                alert('Code copied to clipboard!');
+            }, function (err) {
+                console.error('Could not copy text: ', err);
+            });
+        }
+
+        // Download code
+        function downloadCode() {
+            const code = editor.getValue();
+            const lang = document.getElementById('languageSelect').value;
+            const extensions = {
+                javascript: 'js',
+                typescript: 'ts',
+                python: 'py',
+                html: 'html',
+                css: 'css',
+                json: 'json',
+                java: 'java',
+                cpp: 'cpp',
+                csharp: 'cs',
+                php: 'php',
+                sql: 'sql',
+                xml: 'xml',
+                yaml: 'yaml',
+                markdown: 'md',
+                plaintext: 'txt'
+            };
+            
+            const blob = new Blob([code], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'code.' + (extensions[lang] || 'txt');
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // Clear editor
+        function clearEditor() {
+            if (confirm('Are you sure you want to clear the editor?')) {
+                editor.setValue('');
+                document.getElementById('outputPanel').classList.remove('visible');
+            }
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function (e) {
+            // Ctrl+S to save
+            if (e.ctrlKey && e.key === 's') {
+                e.preventDefault();
+                downloadCode();
+            }
+            // Ctrl+Shift+F to format
+            if (e.ctrlKey && e.shiftKey && e.key === 'F') {
+                e.preventDefault();
+                formatCode();
+            }
+            // Ctrl+Enter to run
+            if (e.ctrlKey && e.key === 'Enter') {
+                e.preventDefault();
+                runCode();
+            }
+        });
+    </script>
+</body>
+</html>
+

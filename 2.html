@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array Squares</title>
+</head>
+<body>
+    <h1>Numbers and Their Squares</h1>
+    <div id="output"></div>
+
+    <script>
+        // Input 10 numbers into an array
+        var numbers = [];
+        
+        for (var i = 0; i < 10; i++) {
+            numbers[i] = parseFloat(prompt("Enter number " + (i + 1) + ":"));
+        }
+
+        // Display the numbers and their squares
+        var output = document.getElementById("output");
+        var displayText = "<table border='1' cellpadding='5'><tr><th>Number</th><th>Square</th></tr>";
+        
+        for (var i = 0; i < numbers.length; i++) {
+            var square = numbers[i] * numbers[i];
+            displayText += "<tr><td>" + numbers[i] + "</td><td>" + square + "</td></tr>";
+        }
+        displayText += "</table>";
+        
+        output.innerHTML = displayText;
+    </script>
+</body>
+</html>
+

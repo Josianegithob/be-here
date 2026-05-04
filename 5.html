@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Marks - Multidimensional Array</title>
+    
+</head>
+<body>
+    <h1>Student Marks - 3 Students, 3 Subjects</h1>
+    <div id="output"></div>
+
+    <script>
+        // Multidimensional array: 3 students x 3 subjects
+        // Each row represents a student, each column represents a subject
+        var marks = [
+            [85, 92, 78],  // Student 1's marks in Math, Science, English
+            [90, 88, 76],  // Student 2's marks in Math, Science, English
+            [95, 89, 82]   // Student 3's marks in Math, Science, English
+        ];
+
+        var subjects = ["Math", "Science", "English"];
+        var students = ["Student 1", "Student 2", "Student 3"];
+
+        var output = document.getElementById("output");
+
+        // Display as a table
+        var html = "<table>";
+        
+        // Table header
+        html += "<tr><th>Student</th>";
+        for (var j = 0; j < subjects.length; j++) {
+            html += "<th>" + subjects[j] + "</th>";
+        }
+        html += "<th>Total</th></tr>";
+
+        // Display each student's marks
+        for (var i = 0; i < marks.length; i++) {
+            html += "<tr><td><strong>" + students[i] + "</strong></td>";
+            
+            var studentTotal = 0;
+            for (var j = 0; j < marks[i].length; j++) {
+                html += "<td>" + marks[i][j] + "</td>";
+                studentTotal += marks[i][j];
+            }
+            html += "<td class='student-total'>" + studentTotal + "</td></tr>";
+        }
+        html += "</table>";
+
+        // Calculate class average for each subject
+        html += "<h2>Subject Averages</h2><ul>";
+        for (var j = 0; j < subjects.length; j++) {
+            var subjectSum = 0;
+            for (var i = 0; i < marks.length; i++) {
+                subjectSum += marks[i][j];
+            }
+            var subjectAvg = subjectSum / marks.length;
+            html += "<li>" + subjects[j] + ": " + subjectAvg.toFixed(2) + "</li>";
+        }
+        html += "</ul>";
+
+        output.innerHTML = html;
+
+        // Also display the raw array structure
+        document.write("<h2>Raw Multidimensional Array Structure</h2>");
+        document.write("<pre>marks[0][0] = " + marks[0][0] + " (Student 1, Math)");
+        document.write("<br>marks[0][1] = " + marks[0][1] + " (Student 1, Science)");
+        document.write("<br>marks[0][2] = " + marks[0][2] + " (Student 1, English)");
+        document.write("<br>marks[1][0] = " + marks[1][0] + " (Student 2, Math)");
+        document.write("<br>marks[1][1] = " + marks[1][1] + " (Student 2, Science)");
+        document.write("<br>marks[1][2] = " + marks[1][2] + " (Student 2, English)");
+        document.write("<br>marks[2][0] = " + marks[2][0] + " (Student 3, Math)");
+        document.write("<br>marks[2][1] = " + marks[2][1] + " (Student 3, Science)");
+        document.write("<br>marks[2][2] = " + marks[2][2] + " (Student 3, English)</pre>");
+    </script>
+</body>
+</html>
+

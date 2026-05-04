@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Largest Number</title>
+</head>
+<body>
+    <h1>Find the Largest Number</h1>
+    <div id="output"></div>
+
+    <script>
+        // Store 5 numbers in an array
+        var numbers = [23, 45, 12, 67, 34];
+
+        // Display the array
+        var output = document.getElementById("output");
+        output.innerHTML = "<p><strong>Array elements:</strong> " + numbers.join(", ") + "</p>";
+
+        // Find the largest number
+        var largest = numbers[0];
+        for (var i = 1; i < numbers.length; i++) {
+            if (numbers[i] > largest) {
+                largest = numbers[i];
+            }
+        }
+
+        output.innerHTML += "<p><strong>The largest number is:</strong> " + largest + "</p>";
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,97 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOVIES HAFI | Home</title>
+  <style>
+    :root { --bg:#0a0f1e; --bg2:#121a30; --text:#f1f5ff; --muted:#b8c2e8; --accent:#ffb703; --accent2:#fb8500; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:"Segoe UI",Tahoma,Geneva,Verdana,sans-serif; color:var(--text); background:radial-gradient(circle at top right,#1f2d57 0%,var(--bg) 42%,#050810 100%); min-height:100vh; }
+    .container { width:min(1100px,92%); margin:0 auto; }
+    header { padding:28px 0 18px; border-bottom:1px solid rgba(255,255,255,.1); }
+    .top { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; align-items:center; }
+    h1 { color:var(--accent); }
+    nav { display:flex; gap:10px; flex-wrap:wrap; }
+    .nav-link { color:var(--text); text-decoration:none; border:1px solid rgba(255,255,255,.18); padding:8px 12px; border-radius:8px; }
+    .nav-link.active, .nav-link:hover { background:var(--accent); color:#111; border-color:transparent; }
+    .search-wrap { width:100%; margin-top:12px; }
+    .search-input { width:min(420px,100%); border:1px solid rgba(255,255,255,.18); background:var(--bg2); color:var(--text); border-radius:8px; padding:10px 12px; }
+    .search-input:focus { outline:2px solid var(--accent); border-color:transparent; }
+    .hero { margin:22px 0; padding:22px; border-radius:14px; border:1px solid rgba(255,255,255,.1); background:linear-gradient(145deg, rgba(255,183,3,.08), rgba(251,133,0,.05)); }
+    .hero p { color:var(--muted); margin-top:8px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; padding-bottom:28px; }
+    .card { border:1px solid rgba(255,255,255,.1); border-radius:12px; overflow:hidden; background:rgba(255,255,255,.03); }
+    .card img { width:100%; aspect-ratio:16/9; object-fit:cover; }
+    .card .content { padding:12px; display:grid; gap:8px; }
+    .meta { color:var(--muted); font-size:.9rem; }
+    .actions { display:flex; gap:8px; }
+    .btn { flex:1; text-align:center; text-decoration:none; font-weight:700; padding:9px; border-radius:8px; }
+    .watch { background:var(--accent); color:#111; }
+    .download { background:var(--accent2); color:#fff; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="top">
+        <h1>MOVIES HAFI</h1>
+        <nav>
+          <a class="nav-link active" href="homepage.html">Home</a>
+          <a class="nav-link" href="popularpage.html">Popular</a>
+          <a class="nav-link" href="newpage.html">New</a>
+          <a class="nav-link" href="nn.html">Admin</a>
+        </nav>
+        <div class="search-wrap">
+          <input id="searchInput" class="search-input" type="text" placeholder="Search movies on this page..." />
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h2>Home Page</h2>
+        <p>Browse top picks and use legal streaming/download sources you manage.</p>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1200&auto=format&fit=crop" alt="Inception poster" />
+          <div class="content">
+            <h3>Inception</h3>
+            <p class="meta">Sci-Fi | 2010</p>
+            <div class="actions">
+              <a class="btn watch" href="watch.html?title=Inception&type=Movie" target="_blank" rel="noopener noreferrer">Watch</a>
+              <a class="btn download" href="download.html?title=Inception&type=Movie" target="_blank" rel="noopener noreferrer">Download</a>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?q=80&w=1200&auto=format&fit=crop" alt="Interstellar poster" />
+          <div class="content">
+            <h3>Interstellar</h3>
+            <p class="meta">Adventure | 2014</p>
+            <div class="actions">
+              <a class="btn watch" href="watch.html?title=Interstellar&type=Movie" target="_blank" rel="noopener noreferrer">Watch</a>
+              <a class="btn download" href="download.html?title=Interstellar&type=Movie" target="_blank" rel="noopener noreferrer">Download</a>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script>
+    const searchInput = document.getElementById("searchInput");
+    const cards = Array.from(document.querySelectorAll(".grid .card"));
+
+    searchInput.addEventListener("input", () => {
+      const q = searchInput.value.toLowerCase().trim();
+      cards.forEach((card) => {
+        const text = card.textContent.toLowerCase();
+        card.style.display = text.includes(q) ? "" : "none";
+      });
+    });
+  </script>
+</body>
+</html>
+

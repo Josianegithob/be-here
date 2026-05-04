@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array Display</title>
+</head>
+<body>
+    <h1>Numbers in One-Dimensional Array</h1>
+    <div id="output"></div>
+
+    <script>
+        // Store 10 numbers in a one-dimensional array
+        var numbers = [5, 12, 8, 3, 25, 17, 9, 42, 11, 7];
+
+        // Display the numbers
+        var output = document.getElementById("output");
+        output.innerHTML = "<p><strong>Array elements:</strong> " + numbers.join(", ") + "</p>";
+        
+        // Also display using for loop
+        var displayText = "<p><strong>Using for loop:</strong></p><ul>";
+        for (var i = 0; i < numbers.length; i++) {
+            displayText += "<li>Index " + i + ": " + numbers[i] + "</li>";
+        }
+        displayText += "</ul>";
+        output.innerHTML += displayText;
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,577 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOVIES HAFI | Admin</title>
+  <style>
+    :root {
+      --bg: #0a0f1e;
+      --bg-soft: #121a30;
+      --card: #172241;
+      --accent: #ffb703;
+      --accent-2: #fb8500;
+      --text: #f1f5ff;
+      --muted: #b8c2e8;
+      --ok: #80ed99;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle at top right, #1f2d57 0%, var(--bg) 40%, #050810 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 28px 0 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 20px;
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand h1 {
+      font-size: clamp(1.6rem, 4vw, 2.6rem);
+      letter-spacing: 1px;
+      color: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      color: var(--text);
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+
+    .nav-link.active,
+    .nav-link:hover {
+      background: var(--accent);
+      color: #111;
+      border-color: transparent;
+    }
+
+    .tagline {
+      color: var(--muted);
+      max-width: 620px;
+    }
+
+    .dashboard {
+      background: linear-gradient(145deg, rgba(255, 183, 3, 0.08), rgba(251, 133, 0, 0.06));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 18px;
+      margin: 8px 0 20px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .dash-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .dash-title {
+      font-size: 1.1rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+    }
+
+    .stat {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .stat-value {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .admin-form {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .admin-form .full {
+      grid-column: 1 / -1;
+    }
+
+    input,
+    select {
+      border: none;
+      background: var(--bg-soft);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: 2px solid transparent;
+      transition: 0.2s;
+    }
+
+    input:focus,
+    select:focus {
+      outline-color: var(--accent);
+    }
+
+    .admin-form button {
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--accent);
+      color: #111;
+    }
+
+    .message {
+      font-size: 0.9rem;
+      color: var(--ok);
+      min-height: 20px;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      margin: 24px 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      padding-bottom: 36px;
+    }
+
+    .card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .poster {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: #0f162e;
+    }
+
+    .content {
+      padding: 14px;
+      display: grid;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .type {
+      color: var(--ok);
+      font-weight: 600;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: 0.2s ease;
+    }
+
+    .watch {
+      background: var(--accent);
+      color: #111;
+    }
+
+    .download {
+      background: var(--accent-2);
+      color: #fff;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 14px 0 24px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .empty {
+      color: var(--muted);
+      text-align: center;
+      padding: 24px;
+      border: 1px dashed rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      grid-column: 1 / -1;
+    }
+
+    #adminApp[hidden] {
+      display: none;
+    }
+
+    .auth-gate {
+      max-width: 540px;
+      margin: 24px auto;
+    }
+
+    .auth-title {
+      color: var(--accent);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .auth-form {
+      display: grid;
+      gap: 10px;
+    }
+
+    .auth-message {
+      color: var(--muted);
+      min-height: 20px;
+      font-size: 0.9rem;
+    }
+
+    .auth-message.error {
+      color: #ff8b8b;
+    }
+
+    @media (max-width: 720px) {
+      .controls {
+        grid-template-columns: 1fr;
+      }
+
+      .admin-form {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="top">
+        <div class="brand">
+          <h1>MOVIES HAFI</h1>
+          <p class="tagline">Watch and download your favorite films and series from one place.</p>
+        </div>
+        <nav>
+          <a class="nav-link" href="homepage.html">Home</a>
+          <a class="nav-link" href="popularpage.html">Popular</a>
+          <a class="nav-link" href="newpage.html">New</a>
+          <a class="nav-link active" href="nn.html">Admin</a>
+        </nav>
+      </div>
+    </header>
+
+    <section id="authGate" class="dashboard auth-gate">
+      <h2 class="auth-title">Admin Login</h2>
+      <p class="tagline">Enter your password to access admin tools.</p>
+      <form id="authForm" class="auth-form">
+        <input id="adminPasswordInput" type="password" placeholder="Admin password" required />
+        <button type="submit">Unlock Admin</button>
+      </form>
+      <p id="authMessage" class="auth-message"></p>
+    </section>
+
+    <div id="adminApp" hidden>
+    <main>
+      <section class="dashboard">
+        <div class="dash-head">
+          <h2 class="dash-title">Admin Dashboard</h2>
+          <p class="tagline">Add new films and series to your catalog.</p>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-label">Total</div>
+            <div class="stat-value" id="totalCount">0</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Movies</div>
+            <div class="stat-value" id="movieCount">0</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Series</div>
+            <div class="stat-value" id="seriesCount">0</div>
+          </div>
+        </div>
+
+        <form id="adminForm" class="admin-form">
+          <input id="titleInput" type="text" placeholder="Title" required />
+          <select id="mediaTypeInput" required>
+            <option value="Movie">Movie</option>
+            <option value="Series">Series</option>
+          </select>
+          <input id="yearInput" type="number" min="1900" max="2100" placeholder="Year" required />
+          <input id="genreInput" type="text" placeholder="Genre" required />
+          <input id="posterInput" class="full" type="url" placeholder="Poster image URL" required />
+          <input id="watchInput" class="full" type="url" placeholder="Watch link" required />
+          <input id="downloadInput" class="full" type="url" placeholder="Download link" required />
+          <button class="full" type="submit">Add To Catalog</button>
+        </form>
+        <p id="adminMessage" class="message"></p>
+      </section>
+
+      <div class="controls">
+        <input id="searchInput" type="text" placeholder="Search movies or series..." />
+        <select id="typeFilter">
+          <option value="all">All</option>
+          <option value="Movie">Movies</option>
+          <option value="Series">Series</option>
+        </select>
+      </div>
+
+      <section id="catalog" class="grid" aria-live="polite"></section>
+    </main>
+
+    <footer>
+      <p>Note: Replace demo watch/download links with your real media sources.</p>
+    </footer>
+    </div>
+  </div>
+
+  <script>
+    const mediaData = [
+      {
+        title: "Inception",
+        type: "Movie",
+        year: 2010,
+        genre: "Sci-Fi",
+        poster: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1200&auto=format&fit=crop",
+        watch: "watch.html?title=Inception&type=Movie",
+        download: "download.html?title=Inception&type=Movie"
+      },
+      {
+        title: "The Dark Knight",
+        type: "Movie",
+        year: 2008,
+        genre: "Action",
+        poster: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=1200&auto=format&fit=crop",
+        watch: "watch.html?title=The%20Dark%20Knight&type=Movie",
+        download: "download.html?title=The%20Dark%20Knight&type=Movie"
+      },
+      {
+        title: "Breaking Bad",
+        type: "Series",
+        year: 2008,
+        genre: "Crime",
+        poster: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?q=80&w=1200&auto=format&fit=crop",
+        watch: "watch.html?title=Breaking%20Bad&type=Series",
+        download: "download.html?title=Breaking%20Bad&type=Series"
+      },
+      {
+        title: "Stranger Things",
+        type: "Series",
+        year: 2016,
+        genre: "Mystery",
+        poster: "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?q=80&w=1200&auto=format&fit=crop",
+        watch: "watch.html?title=Stranger%20Things&type=Series",
+        download: "download.html?title=Stranger%20Things&type=Series"
+      },
+      {
+        title: "Interstellar",
+        type: "Movie",
+        year: 2014,
+        genre: "Adventure",
+        poster: "https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?q=80&w=1200&auto=format&fit=crop",
+        watch: "watch.html?title=Interstellar&type=Movie",
+        download: "download.html?title=Interstellar&type=Movie"
+      }
+    ];
+
+    const ADMIN_PASSWORD = "admin123";
+    const AUTH_STORAGE_KEY = "movies_hafi_admin_unlocked";
+    const authGate = document.getElementById("authGate");
+    const authForm = document.getElementById("authForm");
+    const adminPasswordInput = document.getElementById("adminPasswordInput");
+    const authMessage = document.getElementById("authMessage");
+    const adminApp = document.getElementById("adminApp");
+    const catalog = document.getElementById("catalog");
+    const searchInput = document.getElementById("searchInput");
+    const typeFilter = document.getElementById("typeFilter");
+    const adminForm = document.getElementById("adminForm");
+    const adminMessage = document.getElementById("adminMessage");
+    const totalCount = document.getElementById("totalCount");
+    const movieCount = document.getElementById("movieCount");
+    const seriesCount = document.getElementById("seriesCount");
+
+    function unlockAdmin() {
+      authGate.hidden = true;
+      adminApp.hidden = false;
+      sessionStorage.setItem(AUTH_STORAGE_KEY, "1");
+      authMessage.textContent = "";
+      authMessage.classList.remove("error");
+      adminPasswordInput.value = "";
+    }
+
+    function lockAdmin() {
+      authGate.hidden = false;
+      adminApp.hidden = true;
+      sessionStorage.removeItem(AUTH_STORAGE_KEY);
+    }
+
+    function updateStats() {
+      const movies = mediaData.filter((item) => item.type === "Movie").length;
+      const series = mediaData.filter((item) => item.type === "Series").length;
+      totalCount.textContent = String(mediaData.length);
+      movieCount.textContent = String(movies);
+      seriesCount.textContent = String(series);
+    }
+
+    function render(items) {
+      if (!items.length) {
+        catalog.innerHTML = '<div class="empty">No matches found. Try another search.</div>';
+        return;
+      }
+
+      catalog.innerHTML = items
+        .map(
+          (item) => `
+          <article class="card">
+            <img class="poster" src="${item.poster}" alt="${item.title} poster" loading="lazy" />
+            <div class="content">
+              <h3>${item.title}</h3>
+              <div class="meta">
+                <span>${item.genre} | ${item.year}</span>
+                <span class="type">${item.type}</span>
+              </div>
+              <div class="actions">
+                <a class="btn watch" href="${item.watch}" target="_blank" rel="noopener noreferrer">Watch</a>
+                <a class="btn download" href="${item.download}" target="_blank" rel="noopener noreferrer" download>Download</a>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    function applyFilters() {
+      const search = searchInput.value.toLowerCase().trim();
+      const selectedType = typeFilter.value;
+
+      const filtered = mediaData.filter((item) => {
+        const matchText = item.title.toLowerCase().includes(search) || item.genre.toLowerCase().includes(search);
+        const matchType = selectedType === "all" || item.type === selectedType;
+        return matchText && matchType;
+      });
+
+      render(filtered);
+      updateStats();
+    }
+
+    adminForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const newItem = {
+        title: document.getElementById("titleInput").value.trim(),
+        type: document.getElementById("mediaTypeInput").value,
+        year: Number(document.getElementById("yearInput").value),
+        genre: document.getElementById("genreInput").value.trim(),
+        poster: document.getElementById("posterInput").value.trim(),
+        watch: document.getElementById("watchInput").value.trim(),
+        download: document.getElementById("downloadInput").value.trim()
+      };
+
+      if (!newItem.title || !newItem.genre || !newItem.poster || !newItem.watch || !newItem.download || !newItem.year) {
+        adminMessage.textContent = "Please fill all fields correctly.";
+        return;
+      }
+
+      mediaData.unshift(newItem);
+      adminForm.reset();
+      adminMessage.textContent = "New item added to MOVIES HAFI.";
+      applyFilters();
+    });
+
+    authForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const enteredPassword = adminPasswordInput.value;
+
+      if (enteredPassword === ADMIN_PASSWORD) {
+        unlockAdmin();
+        return;
+      }
+
+      authMessage.textContent = "Wrong password. Please try again.";
+      authMessage.classList.add("error");
+      adminPasswordInput.select();
+    });
+
+    searchInput.addEventListener("input", applyFilters);
+    typeFilter.addEventListener("change", applyFilters);
+
+    if (sessionStorage.getItem(AUTH_STORAGE_KEY) === "1") {
+      unlockAdmin();
+    } else {
+      lockAdmin();
+    }
+
+    render(mediaData);
+    updateStats();
+  </script>
+</body>
+</html>
+

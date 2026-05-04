@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Marks Average</title>
+</head>
+<body>
+    <h1>Student Marks and Average</h1>
+    <div id="output"></div>
+
+    <script>
+        // Store student marks in an array
+        var marks = [85, 92, 78, 90, 88, 76, 95, 89, 82, 91];
+
+        // Display the marks
+        var output = document.getElementById("output");
+        output.innerHTML = "<p><strong>Student Marks:</strong> " + marks.join(", ") + "</p>";
+
+        // Calculate the sum
+        var sum = 0;
+        for (var i = 0; i < marks.length; i++) {
+            sum += marks[i];
+        }
+
+        // Calculate the average
+        var average = sum / marks.length;
+
+        output.innerHTML += "<p><strong>Total Marks:</strong> " + sum + "</p>";
+        output.innerHTML += "<p><strong>Average Marks:</strong> " + average.toFixed(2) + "</p>";
+    </script>
+</body>
+</html>
+

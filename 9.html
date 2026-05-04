@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Marks - Total Marks</title>
+    
+</head>
+<body>
+    <h1>Student Marks - 4 Students, 3 Subjects</h1>
+    <div id="output"></div>
+
+    <script>
+        // Store marks of 4 students in 3 subjects using 2D array
+        // Rows = students, Columns = subjects (Math, Science, English)
+        var marks = [
+            [85, 92, 78],   // Student 1
+            [90, 88, 76],  // Student 2
+            [95, 89, 82],  // Student 3
+            [70, 75, 80]   // Student 4
+        ];
+
+        var students = ["John", "Mary", "Peter", "Sarah"];
+        var subjects = ["Math", "Science", "English"];
+
+        var output = document.getElementById("output");
+
+        // Display marks in a table with totals
+        var html = "<table>";
+        
+        // Table header
+        html += "<tr><th>Student</th>";
+        for (var j = 0; j < subjects.length; j++) {
+            html += "<th>" + subjects[j] + "</th>";
+        }
+        html += "<th>Total Marks</th></tr>";
+
+        // Calculate and display each student's total
+        var grandTotal = 0;
+        for (var i = 0; i < marks.length; i++) {
+            html += "<tr><td><strong>" + students[i] + "</strong></td>";
+            
+            var studentTotal = 0;
+            for (var j = 0; j < marks[i].length; j++) {
+                html += "<td>" + marks[i][j] + "</td>";
+                studentTotal += marks[i][j];
+            }
+            
+            html += "<td class='total'>" + studentTotal + "</td></tr>";
+            grandTotal += studentTotal;
+        }
+
+        // Grand total row
+        html += "<tr class='grand-total'><td><strong>Grand Total</strong></td>";
+        for (var j = 0; j < subjects.length; j++) {
+            var subjectTotal = 0;
+            for (var i = 0; i < marks.length; i++) {
+                subjectTotal += marks[i][j];
+            }
+            html += "<td>" + subjectTotal + "</td>";
+        }
+        html += "<td>" + grandTotal + "</td></tr>";
+
+        html += "</table>";
+        output.innerHTML = html;
+
+        // Additional info
+        document.write("<h2>Summary</h2>");
+        document.write("<p>Total Students: " + marks.length + "</p>");
+        document.write("<p>Total Subjects: " + marks[0].length + "</p>");
+        document.write("<p>Grand Total Marks: " + grandTotal + "</p>");
+    </script>
+</body>
+</html>
+
